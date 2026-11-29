@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="CycleDial">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@200;300;400;500&display=swap">
 <style>
 :root{
   --bg:#080C0E; --card:#101517; --card2:#161B1F; --riga:#21272C; --riga-f:#2D3438;
@@ -234,6 +234,76 @@ nav.menu.basso a{min-width:50px !important; padding:7px 8px !important}
   ::view-transition-new(root){animation:none}
 }
 @media (prefers-reduced-transparency: reduce){ nav.menu.basso{-webkit-backdrop-filter:none; backdrop-filter:none; background:var(--card)} }
+/* ===== Kit Ellecci 3 (29/11/2026, lo stesso stile di VaultWatch scelto da Luigi, con il colore di ogni app): sfondo quasi nero in uno strato fisso,
+   finestre di vetro quasi trasparenti con un anello sottile di luce, carattere Outfit sottile, gel azzurro con testo scuro per ciò che è attivo. Niente fascia, niente grana. ===== */
+:root{
+  --f-t:"Outfit", system-ui, sans-serif; --f-s:"Outfit", system-ui, -apple-system, "Segoe UI", sans-serif; --f-m:"Outfit", system-ui, sans-serif;
+  --bg:#040506; --card:rgba(255,255,255,.035); --card2:rgba(255,255,255,.06); --riga:rgba(255,255,255,.09); --riga-f:rgba(255,255,255,.16);
+  --ink:#EEF3F6; --ink2:rgba(232,240,245,.7); --ink3:rgba(232,240,245,.55);
+  --acc:#7FD3FF; --nero:#04121C;
+  --k3-vetro:linear-gradient(158deg, rgba(255,255,255,.065) 0%, rgba(255,255,255,.018) 46%, rgba(255,255,255,.035) 100%);
+  --k3-anello:conic-gradient(from 210deg at 50% 50%, rgba(255,255,255,.55), rgba(186,214,255,.22) 14%, rgba(255,255,255,.08) 30%, rgba(255,190,214,.2) 46%, rgba(255,255,255,.07) 60%, rgba(186,255,226,.24) 78%, rgba(255,255,255,.55));
+  --k3-gel:radial-gradient(70% 120% at 25% 10%, rgba(255,255,255,.38), transparent 60%), linear-gradient(100deg, #A9E2FF 0%, #6FC6F2 55%, #5AA6D6 100%);
+  --k3-gel-testo:#04121C;
+  --k3-fondo:radial-gradient(80% 32% at 50% -6%, rgba(110,150,170,.16), transparent 70%), linear-gradient(180deg, #1A2226 0%, #0C1114 26%, #07090A 55%, #040506 100%);
+  --k3-puntini:rgba(225,236,242,.2);
+}
+html[data-tema="chiaro"]{
+  --bg:#DDE5E8; --card:rgba(255,255,255,.55); --card2:rgba(255,255,255,.7); --riga:rgba(16,30,40,.1); --riga-f:rgba(16,30,40,.16);
+  --ink:#0E1A22; --ink2:rgba(14,26,34,.78); --ink3:rgba(14,26,34,.66); --acc:#0A6EAD; --nero:#04121C;
+  --k3-vetro:linear-gradient(158deg, rgba(255,255,255,.62) 0%, rgba(255,255,255,.36) 46%, rgba(255,255,255,.5) 100%);
+  --k3-anello:conic-gradient(from 210deg at 50% 50%, #FFFFFF, rgba(150,180,230,.35) 14%, rgba(255,255,255,.6) 30%, rgba(230,150,180,.3) 46%, rgba(255,255,255,.6) 60%, rgba(120,200,190,.35) 78%, #FFFFFF);
+  --k3-fondo:radial-gradient(90% 40% at 50% -6%, rgba(255,255,255,.9), transparent 70%), linear-gradient(180deg, #F2F5F7 0%, #E4EBEF 40%, #D8E1E6 100%);
+  --k3-puntini:rgba(30,60,80,.16);
+}
+html{background:var(--bg)}
+body{background:transparent; font-family:var(--f-s); font-weight:300}
+html::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:var(--k3-fondo)}
+html::after{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(circle, var(--k3-puntini) .9px, transparent 1.4px) 0 0/7px 7px;
+  -webkit-mask-image:radial-gradient(34% 16% at 80% 9%, #000 0%, rgba(0,0,0,.4) 50%, transparent 100%); mask-image:radial-gradient(34% 16% at 80% 9%, #000 0%, rgba(0,0,0,.4) 50%, transparent 100%)}
+body::before, .banda{display:none !important}
+/* titoli e numeri sottili, mai grossi */
+h1,h2,h3{font-weight:300; letter-spacing:-.01em}
+h1{font-size:clamp(1.6rem, 3.6vw, 2rem)}
+h2{font-weight:400}
+.etic{font-weight:400}
+.valore-eroe{font-weight:200; letter-spacing:-.04em}
+.tessera .stato{font-weight:400}
+#t-pot{font-weight:300 !important}
+.chip{font-weight:500; border-radius:999px; padding:3px 10px}
+th{font-weight:400}
+.prezzo-riga .num{font-weight:400}
+/* finestre: vetro quasi trasparente con un anello di luce */
+.scheda, .pagina > .intesta + * > .scheda, html[data-tema="chiaro"] .pagina > .intesta + * > .scheda{
+  background:var(--k3-vetro); border:0; border-radius:28px; box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 24px 44px -30px rgba(0,0,0,.6);
+  -webkit-backdrop-filter:blur(26px) saturate(140%); backdrop-filter:blur(26px) saturate(140%)}
+html[data-tema="chiaro"] .scheda{box-shadow:inset 0 1px 0 #FFFFFF, 0 24px 44px -30px rgba(20,40,55,.3)}
+.scheda:not(.tessera)::before{content:""; position:absolute; inset:0; border-radius:inherit; padding:1.2px; background:var(--k3-anello); pointer-events:none; z-index:0;
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)}
+.scheda.piccola{border-radius:22px}
+.scheda.tessera{background:transparent; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; border-radius:0; border-top:1px solid var(--riga-f)}
+html:not([data-tema="chiaro"]) .pagina > .intesta + * > .scheda{--ink2:rgba(232,240,245,.7); --ink3:rgba(232,240,245,.55); --acc:#7FD3FF; --riga:rgba(255,255,255,.09); --card2:rgba(255,255,255,.06)}
+/* barre di navigazione, pulsanti rotondi e segmenti: vetro; ciò che è attivo è in gel azzurro con il testo scuro */
+nav.menu, .tondo, .segmenti, nav.menu.basso, html[data-tema="chiaro"] nav.menu.basso{
+  background:linear-gradient(158deg, rgba(40,50,56,.5), rgba(14,18,22,.62)); border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(22px) saturate(140%); backdrop-filter:blur(22px) saturate(140%); box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-tema="chiaro"] nav.menu, html[data-tema="chiaro"] .tondo, html[data-tema="chiaro"] .segmenti, html[data-tema="chiaro"] nav.menu.basso{
+  background:linear-gradient(158deg, rgba(255,255,255,.8), rgba(255,255,255,.62)); border-color:rgba(16,30,40,.12); box-shadow:inset 0 1px 0 #FFFFFF, 0 14px 30px -18px rgba(20,40,55,.3)}
+nav.menu.basso{box-shadow:0 18px 36px -16px rgba(0,0,0,.7)}
+nav.menu a{font-weight:400}
+nav.menu a[aria-current="page"], html[data-tema="chiaro"] nav.menu a[aria-current="page"], nav.menu.basso a[aria-current="page"], html[data-tema="chiaro"] nav.menu.basso a[aria-current="page"],
+.segmenti button[aria-pressed="true"], html[data-tema="chiaro"] .segmenti button[aria-pressed="true"]{
+  background:var(--k3-gel); color:var(--k3-gel-testo); font-weight:500; box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 8px 20px -12px rgba(90,170,220,.8)}
+@media (min-width:761px){
+  header.testa::before{background:rgba(4,5,6,.55)}
+  .testa nav.menu.scorre{background:linear-gradient(158deg, rgba(40,50,56,.7), rgba(14,18,22,.8)); border-color:rgba(255,255,255,.16)}
+}
+.vuoto{border-radius:22px; border-color:var(--riga-f)}
+th,td{border-bottom-color:var(--riga)}
+.avviso{background:rgba(20,24,28,.82); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px)}
+::selection{background:rgba(127,211,255,.3)}
+.evento .titolo{font-weight:400} footer .firma b{font-weight:500} .fascia{font-weight:500; border-radius:999px}
+@media (prefers-reduced-transparency: reduce){ .scheda{background:#0E1216; -webkit-backdrop-filter:none; backdrop-filter:none} html[data-tema="chiaro"] .scheda{background:#FFFFFF} }
 </style>
 </head>
 <body>
@@ -529,15 +599,15 @@ Chart.register(pluginLinea, pluginUltimo);
 const sulVetro = ch => document.documentElement.dataset.tema !== "chiaro" && !!(ch && ch.canvas && ch.canvas.closest(".pagina > .intesta + * > .scheda"));
 function baseOpzioni({log=false, assey=true, griglia=true, mini=false, tick=v=>numIt(v/1e3)+"k"} = {}){
   const ink3 = css("--ink3"), grid = css("--grid");
-  Chart.defaults.font.family = "IBM Plex Mono, ui-monospace, monospace";
+  Chart.defaults.font.family = "Outfit, system-ui, sans-serif";
   Chart.defaults.color = ink3;
   return {
     responsive:true, maintainAspectRatio:false, animation: RIDUCI || mini ? false : {duration:900, easing:"easeOutQuart"},
     interaction:{mode:"index", intersect:false},
     layout:{padding:{top:6, right:mini?6:8}},
     plugins:{ legend:{display:false},
-      tooltip: mini ? {enabled:false} : {backgroundColor:css("--ink"), titleColor:css("--bg"), bodyColor:css("--bg"), titleFont:{family:"IBM Plex Mono", weight:"500"},
-        bodyFont:{family:"IBM Plex Mono"}, cornerRadius:12, padding:10, displayColors:true, boxPadding:4, usePointStyle:true}},
+      tooltip: mini ? {enabled:false} : {backgroundColor:css("--ink"), titleColor:css("--bg"), bodyColor:css("--bg"), titleFont:{family:"Outfit", weight:"500"},
+        bodyFont:{family:"Outfit"}, cornerRadius:12, padding:10, displayColors:true, boxPadding:4, usePointStyle:true}},
     scales:{
       x:{display:!mini, grid:{display:false}, border:{display:false}, ticks:{color:c=>sulVetro(c.chart)?"rgba(238,244,248,.66)":ink3, maxTicksLimit: window.innerWidth<560 ? 4 : 7, maxRotation:0, autoSkip:true, font:{size:11},
           callback(v){ const l = this.getLabelForValue(v); return l ? meseAnno(l) : ""; }}},
@@ -585,7 +655,7 @@ function quadrante(r){
   h += `<path id="q-pieno" d="M${pt(Math.PI)[0]} ${pt(Math.PI)[1]} A${R} ${R} 0 0 1 ${pt(0)[0]} ${pt(0)[1]}" stroke="url(#q-grad)" stroke-width="12" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>`;
   h += `<defs><linearGradient id="q-grad" x1="0" x2="1">${COL_RISCHIO.map((c,i)=>`<stop offset="${i/9}" stop-color="${c}"/>`).join("")}</linearGradient></defs>`;
   h += `<g id="q-lancetta" style="transform-origin:${cx}px ${cy}px"><line x1="${cx}" y1="${cy}" x2="${cx-R+26}" y2="${cy}" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/></g>`;
-  h += `<text x="${cx-R}" y="${cy+18}" text-anchor="middle" font-size="10" fill="var(--ink3)" font-family="IBM Plex Mono">0</text><text x="${cx+R}" y="${cy+18}" text-anchor="middle" font-size="10" fill="var(--ink3)" font-family="IBM Plex Mono">1</text>`;
+  h += `<text x="${cx-R}" y="${cy+18}" text-anchor="middle" font-size="10" fill="var(--ink3)" font-family="Outfit">0</text><text x="${cx+R}" y="${cy+18}" text-anchor="middle" font-size="10" fill="var(--ink3)" font-family="Outfit">1</text>`;
   s.innerHTML = h;
   const pieno = $("#q-pieno"), lanc = $("#q-lancetta"), fine = (r||0)*100;
   const vai = t => { pieno.setAttribute("stroke-dasharray", `${(fine*t).toFixed(2)} 100`); lanc.style.transform = `rotate(${(r||0)*180*t}deg)`; };
