@@ -304,6 +304,15 @@ th,td{border-bottom-color:var(--riga)}
 ::selection{background:rgba(127,211,255,.3)}
 .evento .titolo{font-weight:400} footer .firma b{font-weight:500} .fascia{font-weight:500; border-radius:999px}
 @media (prefers-reduced-transparency: reduce){ .scheda{background:#0E1216; -webkit-backdrop-filter:none; backdrop-filter:none} html[data-tema="chiaro"] .scheda{background:#FFFFFF} }
+
+/* ===== Forma particolare di CycleDial (30/11/2026, approvata da Luigi): l'orologio del ciclo =====
+   anello dei 4 anni tra due halving, parte passata in gel azzurro, pallino sul giorno di oggi,
+   lente al centro con il liquido che sale con l'indice di rischio */
+.orologio{display:block; width:100%; max-width:380px; margin:2px auto 0; overflow:visible}
+.orologio text{font-family:"Outfit", system-ui, sans-serif}
+.rischio-riga{display:flex; justify-content:space-between; align-items:flex-end; gap:10px; margin-top:6px}
+.valore-rischio{font-family:"Outfit", system-ui, sans-serif; font-weight:200; font-size:2.6rem; line-height:1; letter-spacing:-.02em; margin-top:4px}
+.rischio-riga .fascia{display:inline-block; margin:0}
 </style>
 </head>
 <body>
@@ -325,15 +334,17 @@ th,td{border-bottom-color:var(--riga)}
   <!-- OGGI -->
   <section class="pagina" id="p-oggi" data-pagina="oggi">
     <div class="intesta">
-      <div><div class="etic" id="o-data">Bitcoin oggi</div><h1>Il ciclo di Bitcoin, oggi</h1>
+      <div><div class="etic" id="o-data">Bitcoin oggi</div><h1 id="o-titolo">Il ciclo di Bitcoin, oggi</h1>
         <p class="sotto">Dove siamo nel ciclo secondo regole scritte e provate sul passato. Non è un consiglio: è una fotografia.</p></div>
     </div>
     <div class="eroe">
       <div class="scheda vetro quad entra">
-        <div class="riga-titolo"><span class="etic">Rischio attuale</span><a class="link" href="#rischio">Come si calcola</a></div>
-        <svg class="quadrante" id="quadrante" viewBox="0 0 240 140" aria-hidden="true"></svg>
-        <div class="valore-eroe num" id="o-rischio">–</div>
-        <span class="fascia" id="o-fascia">–</span>
+        <div class="riga-titolo"><span class="etic">Orologio del ciclo</span><a class="link" href="#cicli">Apri i cicli</a></div>
+        <svg class="orologio" id="orologio" viewBox="-20 0 380 340" role="img" aria-label="Orologio del ciclo"></svg>
+        <div class="rischio-riga">
+          <div><div class="etic">Rischio attuale</div><div class="valore-rischio num" id="o-rischio">–</div></div>
+          <div style="text-align:right"><span class="fascia" id="o-fascia">–</span><a class="link" href="#rischio" style="display:block;margin-top:8px">Come si calcola</a></div>
+        </div>
         <div class="prezzo-riga">
           <div><div class="etic">Prezzo BTC</div><div class="num" id="o-prezzo">–</div></div>
           <div style="text-align:right"><span class="chip neutro" id="o-var">–</span><div class="tenue" style="font-size:.75rem;margin-top:4px" id="o-fonte"></div></div>
@@ -643,23 +654,53 @@ async function prezzoVivo(){
 }
 
 /* ============================================================ OGGI */
-function quadrante(r){
-  const s = $("#quadrante"), cx=120, cy=118, R=96, n=COL_RISCHIO.length;
-  const pt = (a,rr=R) => [cx + rr*Math.cos(a), cy - rr*Math.sin(a)];
-  let h = "";
-  for(let i=0;i<n;i++){
-    const a0 = Math.PI - (i/n)*Math.PI + .012, a1 = Math.PI - ((i+1)/n)*Math.PI - .012;
-    const [x0,y0] = pt(a0), [x1,y1] = pt(a1);
-    h += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${COL_RISCHIO[i]}" stroke-width="12" fill="none" stroke-linecap="butt" opacity=".28"/>`;
-  }
-  h += `<path id="q-pieno" d="M${pt(Math.PI)[0]} ${pt(Math.PI)[1]} A${R} ${R} 0 0 1 ${pt(0)[0]} ${pt(0)[1]}" stroke="url(#q-grad)" stroke-width="12" fill="none" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>`;
-  h += `<defs><linearGradient id="q-grad" x1="0" x2="1">${COL_RISCHIO.map((c,i)=>`<stop offset="${i/9}" stop-color="${c}"/>`).join("")}</linearGradient></defs>`;
-  h += `<g id="q-lancetta" style="transform-origin:${cx}px ${cy}px"><line x1="${cx}" y1="${cy}" x2="${cx-R+26}" y2="${cy}" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/></g>`;
-  h += `<text x="${cx-R}" y="${cy+18}" text-anchor="middle" font-size="10" fill="var(--ink3)" font-family="Outfit">0</text><text x="${cx+R}" y="${cy+18}" text-anchor="middle" font-size="10" fill="var(--ink3)" font-family="Outfit">1</text>`;
+/* orologio del ciclo: giorni dall'ultimo halving sui giorni fino al prossimo (stimato) */
+function orologio(r){
+  const s = $("#orologio"), S = 340, cx = S/2, cy = S/2, R = 126, L = 74;
+  const ere = (D.cicli && D.cicli.ere) || [];
+  const ultimo = D.ultimo_giorno;
+  const passati = ere.map(e=>e.halving).filter(h=>h && h <= ultimo).sort();
+  const h0 = passati[passati.length-1] || "2024-04-20";
+  const h1 = (D.cicli && D.cicli.halving_prossimo) || "2028-04-17";
+  const totale = Math.round((Date.parse(h1) - Date.parse(h0))/GIORNO);
+  const giorno = Math.round((Date.parse(ultimo) - Date.parse(h0))/GIORNO);
+  const frac = Math.max(0, Math.min(1, giorno/totale)), rr = Math.max(0, Math.min(1, r||0));
+  const pt = (f, rad) => { const a = -Math.PI/2 + 2*Math.PI*f; return [cx + rad*Math.cos(a), cy + rad*Math.sin(a)]; };
+  const f1 = n => n.toFixed(1);
+  let h = `<defs><linearGradient id="or-gel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9E2FF"/><stop offset=".55" stop-color="#6FC6F2"/><stop offset="1" stop-color="#5AA6D6"/></linearGradient>
+    <radialGradient id="or-lente" cx=".35" cy=".25" r=".9"><stop offset="0" style="stop-color:var(--ink);stop-opacity:.12"/><stop offset="1" style="stop-color:var(--ink);stop-opacity:.02"/></radialGradient>
+    <clipPath id="or-clip"><circle cx="${cx}" cy="${cy}" r="${L-2}"/></clipPath></defs>`;
+  h += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--ink)" stroke-opacity=".08" stroke-width="14"/>`;
+  for(let m=0; m<48; m++){ if(m%12===0) continue; const [x0,y0]=pt(m/48, R+12), [x1,y1]=pt(m/48, R+16);
+    h += `<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke="var(--ink)" stroke-opacity=".2" stroke-linecap="round"/>`; }
+  [[0,"Halving","middle",0,-4],[.25,"1 anno","start",4,4],[.5,"2 anni","middle",0,14],[.75,"3 anni","end",-4,4]].forEach(([f,t,an,dx,dy])=>{
+    const [x,y]=pt(f, R+22); h += `<text x="${f1(x+dx)}" y="${f1(y+dy)}" text-anchor="${an}" font-size="11.5" fill="var(--ink3)">${t}</text>`; });
+  const [ax,ay]=pt(0,R);
+  const arco = `M${f1(ax)} ${f1(ay)} A${R} ${R} 0 0 1 ${f1(ax)} ${f1(cy+R)} A${R} ${R} 0 0 1 ${f1(ax)} ${f1(ay)}`;
+  h += `<path id="or-pieno" d="${arco}" fill="none" stroke="url(#or-gel)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>`;
+  h += `<line id="or-ago" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="2 4" stroke-linecap="round"/>`;
+  h += `<g id="or-perla"><circle r="11" fill="var(--bg)" stroke="url(#or-gel)" stroke-width="3"/><circle r="3.5" fill="#A9E2FF"/></g>`;
+  h += `<circle cx="${cx}" cy="${cy}" r="${L}" fill="url(#or-lente)" stroke="var(--ink)" stroke-opacity=".2"/>`;
+  h += `<g clip-path="url(#or-clip)"><path id="or-liquido" fill="url(#or-gel)" opacity=".92"/><path id="or-pelo" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.2"/></g>`;
+  h += `<text x="${cx}" y="${cy-34}" text-anchor="middle" font-size="11.5" fill="var(--ink3)">Giorno</text>`;
+  h += `<text id="or-giorno" x="${cx}" y="${cy+6}" text-anchor="middle" font-size="40" font-weight="200" fill="var(--ink)" style="font-variant-numeric:tabular-nums">0</text>`;
+  h += `<text x="${cx}" y="${cy+24}" text-anchor="middle" font-size="11.5" fill="var(--ink3)">di ${numIt(totale)}</text>`;
   s.innerHTML = h;
-  const pieno = $("#q-pieno"), lanc = $("#q-lancetta"), fine = (r||0)*100;
-  const vai = t => { pieno.setAttribute("stroke-dasharray", `${(fine*t).toFixed(2)} 100`); lanc.style.transform = `rotate(${(r||0)*180*t}deg)`; };
-  conta(1, vai, 1100);
+  s.setAttribute("aria-label", `Orologio del ciclo: giorno ${numIt(giorno)} di ${numIt(totale)} dall'halving del ${dataIt(h0)}, ${Math.round(frac*100)}% del ciclo; rischio ${numIt(rr,2)}`);
+  $("#o-titolo").textContent = `Siamo al ${Math.round(frac*100)}% del ciclo`;
+  const pieno = $("#or-pieno"), ago = $("#or-ago"), perla = $("#or-perla"), liq = $("#or-liquido"), pelo = $("#or-pelo"), gg = $("#or-giorno");
+  const vai = t => {
+    const f = frac*t;
+    pieno.setAttribute("stroke-dasharray", `${(f*100).toFixed(2)} 100`);
+    const [px,py] = pt(f, R), [a0x,a0y] = pt(f, L+4), [a1x,a1y] = pt(f, R-14);
+    perla.setAttribute("transform", `translate(${f1(px)} ${f1(py)})`);
+    ago.setAttribute("x1", f1(a0x)); ago.setAttribute("y1", f1(a0y)); ago.setAttribute("x2", f1(a1x)); ago.setAttribute("y2", f1(a1y));
+    const lv = cy + L - 2*L*rr*t - 2, x0 = cx-L-4, x1 = cx+L+4;
+    const onda = `M${x0} ${f1(lv)} Q${cx-L/2} ${f1(lv-5)} ${cx} ${f1(lv)} T${x1} ${f1(lv)}`;
+    liq.setAttribute("d", `${onda} V${cy+L+4} H${x0} Z`); pelo.setAttribute("d", onda);
+    gg.textContent = numIt(Math.round(giorno*t));
+  };
+  conta(1, vai, 1300);
 }
 function conta(fine, passo, durata=900){
   if(RIDUCI){ passo(fine); return; }
@@ -672,7 +713,7 @@ function contaNumero(el, valore, fmt){ conta(1, t => el.textContent = fmt(valore
 function oggi(){
   const o = D.oggi, r = o.rischio;
   $("#o-data").textContent = "Dati della settimana chiusa il " + dataIt(D.ultima_settimana);
-  quadrante(r);
+  orologio(r);
   contaNumero($("#o-rischio"), r, v => numIt(v, 2));
   const f = $("#o-fascia"); f.textContent = fascia(r);
   const c = colRischio(r); f.style.color = c; f.style.background = c + "22";
