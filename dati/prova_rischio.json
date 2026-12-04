@@ -5,7 +5,7 @@
     "fascia": "0-0,2",
     "settimane": 115,
     "mediana_pct": 43.5,
-    "media_pct": 59.3,
+    "media_pct": 59.2,
     "positivi_pct": 83.0
    },
    {
@@ -56,7 +56,7 @@
     "fascia": "0,2-0,4",
     "settimane": 72,
     "mediana_pct": 135.6,
-    "media_pct": 178.2,
+    "media_pct": 178.1,
     "positivi_pct": 89.0
    },
    {
@@ -117,7 +117,7 @@
    {
     "fascia": "0-0,2",
     "settimane": 173,
-    "mediana_pct": -11.3,
+    "mediana_pct": -11.4,
     "media_pct": 11.7,
     "positivi_pct": 43.0
    },
@@ -169,7 +169,7 @@
     "fascia": "0,2-0,4",
     "settimane": 183,
     "mediana_pct": 102.6,
-    "media_pct": 150.6,
+    "media_pct": 150.5,
     "positivi_pct": 66.0
    },
    {
@@ -231,7 +231,7 @@
     "fascia": "0-0,2",
     "settimane": 82,
     "mediana_pct": 41.4,
-    "media_pct": 56.6,
+    "media_pct": 56.4,
     "positivi_pct": 80.0
    },
    {
@@ -282,7 +282,7 @@
     "fascia": "0,2-0,4",
     "settimane": 130,
     "mediana_pct": 101.8,
-    "media_pct": 129.9,
+    "media_pct": 129.8,
     "positivi_pct": 83.0
    },
    {
@@ -340,9 +340,9 @@
  },
  "ultimo": {
   "settimana": "2026-12-06",
-  "prezzo": 58862.98,
-  "A": 0.032,
-  "B": 0.197,
-  "C": 0.115
+  "prezzo": 52758.53,
+  "A": 0.017,
+  "B": 0.152,
+  "C": 0.084
  }
 }
