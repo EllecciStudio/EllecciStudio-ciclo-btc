@@ -40,7 +40,7 @@
     "fascia": "tutte (controprova)",
     "settimane": 523,
     "mediana_pct": 22.2,
-    "media_pct": 53.7,
+    "media_pct": 53.6,
     "positivi_pct": 63.0
    }
   ],
@@ -266,7 +266,7 @@
     "fascia": "tutte (controprova)",
     "settimane": 523,
     "mediana_pct": 22.2,
-    "media_pct": 53.7,
+    "media_pct": 53.6,
     "positivi_pct": 63.0
    }
   ],
@@ -340,9 +340,9 @@
  },
  "ultimo": {
   "settimana": "2026-12-06",
-  "prezzo": 45413.76,
+  "prezzo": 43025.04,
   "A": 0.002,
-  "B": 0.084,
-  "C": 0.043
+  "B": 0.067,
+  "C": 0.034
  }
 }
