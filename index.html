@@ -313,6 +313,12 @@ th,td{border-bottom-color:var(--riga)}
 .rischio-riga{display:flex; justify-content:space-between; align-items:flex-end; gap:10px; margin-top:6px}
 .valore-rischio{font-family:"Outfit", system-ui, sans-serif; font-weight:200; font-size:2.6rem; line-height:1; letter-spacing:-.02em; margin-top:4px}
 .rischio-riga .fascia{display:inline-block; margin:0}
+.finestra{display:flex; align-items:center; gap:12px; margin-top:14px; padding:12px 14px; border-radius:16px; background:rgba(255,255,255,.04); box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.finestra .punto{flex:none; width:12px; height:12px; border-radius:50%; background:rgba(255,255,255,.25)}
+.finestra.aperta .punto{background:linear-gradient(160deg,#A9E2FF,#6FC6F2 55%,#5AA6D6); box-shadow:0 0 0 4px rgba(111,198,242,.18)}
+.finestra b{display:block; font-weight:400}
+.finestra small{display:block; opacity:.72; font-size:.8rem; margin-top:2px; line-height:1.35}
+html[data-tema="chiaro"] .finestra{background:rgba(255,255,255,.55); box-shadow:inset 0 0 0 1px rgba(15,23,42,.08)}
 </style>
 </head>
 <body>
@@ -345,6 +351,7 @@ th,td{border-bottom-color:var(--riga)}
           <div><div class="etic">Rischio attuale</div><div class="valore-rischio num" id="o-rischio">–</div></div>
           <div style="text-align:right"><span class="fascia" id="o-fascia">–</span><a class="link" href="#rischio" style="display:block;margin-top:8px">Come si calcola</a></div>
         </div>
+        <div class="finestra" id="o-finestra" hidden></div>
         <div class="prezzo-riga">
           <div><div class="etic">Prezzo BTC</div><div class="num" id="o-prezzo">–</div></div>
           <div style="text-align:right"><span class="chip neutro" id="o-var">–</span><div class="tenue" style="font-size:.75rem;margin-top:4px" id="o-fonte"></div></div>
@@ -717,6 +724,14 @@ function oggi(){
   contaNumero($("#o-rischio"), r, v => numIt(v, 2));
   const f = $("#o-fascia"); f.textContent = fascia(r);
   const c = colRischio(r); f.style.color = c; f.style.background = c + "22";
+  const F = D.finestra, fe = $("#o-finestra");
+  if(F){
+    const soglia = numIt(F.soglia, 1);
+    fe.hidden = false; fe.classList.toggle("aperta", F.aperta);
+    fe.innerHTML = `<span class="punto" aria-hidden="true"></span><div><b>Finestra di acquisto ${F.aperta ? "aperta" : "chiusa"}</b><small>${F.aperta
+      ? `Rischio sotto ${soglia} dal ${dataIt(F.dal)}. Nella prova dal 2018, comprare solo in questi periodi ha battuto l'acquisto fisso ogni mese.`
+      : `Si apre quando il rischio scende sotto ${soglia} (chiusa dal ${dataIt(F.dal)}). Nel frattempo il contante aspetta.`}</small></div>`;
+  }
   mostraPrezzo();
 
   // indice breve: ultimi 2 anni

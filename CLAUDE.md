@@ -46,3 +46,7 @@ Luigi non è uno sviluppatore: spiegagli tutto in italiano semplice. Non invia o
 ## Collaudo
 Playwright a 390 e 1440 px, temi scuro e chiaro, tutte e 5 le pagine: niente errori in console, niente scorrimento orizzontale.
 Dalla sessione cloud Bitstamp, alternative.me e il calendario sono bloccati: si prova con `--senza-rete` e dati finti solo nel collaudo.
+
+- **Finestra di acquisto** (08/12/2026, richiesta di Luigi): `finestra` in `ciclo.json` (`aperta`, `soglia` 0,3, `dal` = lunedì dopo la prima settimana chiusa della serie in corso), calcolata in `dati.py` dall'indice A delle settimane chiuse.
+  Nella prima scheda di Oggi, sotto il rischio, il riquadro `#o-finestra` (punto in gel azzurro quando è aperta). Nasce dalla prova `accumulo_btc.py` del bot-intraday: 100 $ al mese spesi solo con rischio sotto 0,3
+  battono il PAC fisso in 6 partenze su 6 dal 2018 (5 su 6 valutando a fine 2025), con lunghe attese senza comprare. Il riassunto del mattino su Telegram (bot-btc) dice ogni giorno se è aperta e avvisa quando si apre o si chiude.

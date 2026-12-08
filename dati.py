@@ -22,6 +22,7 @@ USCITA = BASE / "dati/ciclo.json"
 ROMA = ZoneInfo("Europe/Rome")
 SENZA_RETE = "--senza-rete" in sys.argv
 BOT_MEDIA, BOT_BANDA = 110, 0.025   # regole del bot Con banda (bot/impostazioni.json del repository del bot)
+FINESTRA = 0.3   # finestra di acquisto: rischio sotto questa soglia (08/12/2026)
 
 
 def _get(url, params=None, tentativi=4):
@@ -274,6 +275,13 @@ def main():
 
     chiuse = w[w["chiusa"]]
     u, ud = chiuse.iloc[-1], d.iloc[-1]
+    # finestra di acquisto (08/12/2026): rischio A dell'ultima settimana chiusa sotto 0,3 (regola provata in accumulo_btc.py del bot-intraday:
+    # 100 $ al mese spesi solo quando la finestra è aperta battono il PAC fisso in 6 partenze su 6 dal 2018). «dal» = lunedì dopo la prima settimana della serie in corso.
+    sotto = (chiuse["A"] < FINESTRA).to_numpy()
+    k = len(sotto) - 1
+    while k > 0 and sotto[k - 1] == sotto[-1]:
+        k -= 1
+    finestra = {"aperta": bool(sotto[-1]), "soglia": FINESTRA, "dal": str((chiuse.index[k] + pd.Timedelta(days=1)).date())}
     sett = w[w.index >= "2013-01-01"]
     giorni = d[d.index >= "2023-01-01"]
     prova = json.loads((BASE / "dati/prova_rischio.json").read_text())
@@ -300,6 +308,7 @@ def main():
             **{f"sma{n}": [r(x) for x in giorni[f"sma{n}"]] for n in MEDIE},
             "media_bot": [r(x) for x in giorni.media_bot], "bot_dentro": [bool(x) for x in giorni.bot_dentro],
         },
+        "finestra": finestra,
         "bot": {"media_giorni": BOT_MEDIA, "banda": BOT_BANDA},
         "prova_rischio": prova,
         "potenza": potenza(g),
