@@ -3,9 +3,9 @@
   "26": [
    {
     "fascia": "0-0,2",
-    "settimane": 117,
-    "mediana_pct": 41.7,
-    "media_pct": 57.7,
+    "settimane": 118,
+    "mediana_pct": 41.5,
+    "media_pct": 57.0,
     "positivi_pct": 81.0
    },
    {
@@ -38,9 +38,9 @@
    },
    {
     "fascia": "tutte (controprova)",
-    "settimane": 525,
+    "settimane": 526,
     "mediana_pct": 22.2,
-    "media_pct": 53.4,
+    "media_pct": 53.2,
     "positivi_pct": 63.0
    }
   ],
@@ -54,10 +54,10 @@
    },
    {
     "fascia": "0,2-0,4",
-    "settimane": 74,
-    "mediana_pct": 130.3,
-    "media_pct": 171.9,
-    "positivi_pct": 86.0
+    "settimane": 75,
+    "mediana_pct": 129.4,
+    "media_pct": 169.0,
+    "positivi_pct": 85.0
    },
    {
     "fascia": "0,4-0,6",
@@ -82,10 +82,10 @@
    },
    {
     "fascia": "tutte (controprova)",
-    "settimane": 499,
-    "mediana_pct": 54.5,
-    "media_pct": 144.3,
-    "positivi_pct": 68.0
+    "settimane": 500,
+    "mediana_pct": 53.9,
+    "media_pct": 144.0,
+    "positivi_pct": 67.0
    }
   ],
   "meta": {
@@ -99,7 +99,7 @@
    "dal_2021": {
     "mediana_basso_pct": 115.2,
     "mediana_alto_pct": -19.7,
-    "mediana_tutte_pct": 11.1,
+    "mediana_tutte_pct": 9.7,
     "settimane_basso": 76,
     "settimane_alto": 19
    }
@@ -116,9 +116,9 @@
   "26": [
    {
     "fascia": "0-0,2",
-    "settimane": 175,
-    "mediana_pct": -12.6,
-    "media_pct": 11.2,
+    "settimane": 176,
+    "mediana_pct": -12.7,
+    "media_pct": 11.0,
     "positivi_pct": 43.0
    },
    {
@@ -151,9 +151,9 @@
    },
    {
     "fascia": "tutte (controprova)",
-    "settimane": 675,
-    "mediana_pct": 23.0,
-    "media_pct": 53.4,
+    "settimane": 676,
+    "mediana_pct": 22.6,
+    "media_pct": 53.3,
     "positivi_pct": 61.0
    }
   ],
@@ -167,9 +167,9 @@
    },
    {
     "fascia": "0,2-0,4",
-    "settimane": 185,
-    "mediana_pct": 101.1,
-    "media_pct": 148.4,
+    "settimane": 186,
+    "mediana_pct": 100.4,
+    "media_pct": 147.3,
     "positivi_pct": 65.0
    },
    {
@@ -195,9 +195,9 @@
    },
    {
     "fascia": "tutte (controprova)",
-    "settimane": 649,
-    "mediana_pct": 59.2,
-    "media_pct": 129.5,
+    "settimane": 650,
+    "mediana_pct": 58.9,
+    "media_pct": 129.2,
     "positivi_pct": 67.0
    }
   ],
@@ -212,7 +212,7 @@
    "dal_2021": {
     "mediana_basso_pct": 33.3,
     "mediana_alto_pct": -14.8,
-    "mediana_tutte_pct": 11.1,
+    "mediana_tutte_pct": 9.7,
     "settimane_basso": 44,
     "settimane_alto": 22
    }
@@ -229,10 +229,10 @@
   "26": [
    {
     "fascia": "0-0,2",
-    "settimane": 84,
-    "mediana_pct": 38.6,
-    "media_pct": 54.3,
-    "positivi_pct": 79.0
+    "settimane": 85,
+    "mediana_pct": 36.2,
+    "media_pct": 53.4,
+    "positivi_pct": 78.0
    },
    {
     "fascia": "0,2-0,4",
@@ -264,9 +264,9 @@
    },
    {
     "fascia": "tutte (controprova)",
-    "settimane": 525,
+    "settimane": 526,
     "mediana_pct": 22.2,
-    "media_pct": 53.4,
+    "media_pct": 53.2,
     "positivi_pct": 63.0
    }
   ],
@@ -280,10 +280,10 @@
    },
    {
     "fascia": "0,2-0,4",
-    "settimane": 132,
-    "mediana_pct": 101.1,
-    "media_pct": 127.1,
-    "positivi_pct": 82.0
+    "settimane": 133,
+    "mediana_pct": 101.0,
+    "media_pct": 125.7,
+    "positivi_pct": 81.0
    },
    {
     "fascia": "0,4-0,6",
@@ -308,10 +308,10 @@
    },
    {
     "fascia": "tutte (controprova)",
-    "settimane": 499,
-    "mediana_pct": 54.5,
-    "media_pct": 144.3,
-    "positivi_pct": 68.0
+    "settimane": 500,
+    "mediana_pct": 53.9,
+    "media_pct": 144.0,
+    "positivi_pct": 67.0
    }
   ],
   "meta": {
@@ -325,7 +325,7 @@
    "dal_2021": {
     "mediana_basso_pct": 46.9,
     "mediana_alto_pct": -19.7,
-    "mediana_tutte_pct": 11.1,
+    "mediana_tutte_pct": 9.7,
     "settimane_basso": 43,
     "settimane_alto": 19
    }
@@ -339,10 +339,10 @@
   }
  },
  "ultimo": {
-  "settimana": "2026-12-20",
-  "prezzo": 46406.22,
+  "settimana": "2026-12-27",
+  "prezzo": 44988.9,
   "A": 0.002,
-  "B": 0.106,
-  "C": 0.054
+  "B": 0.096,
+  "C": 0.049
  }
 }
