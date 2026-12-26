@@ -5,7 +5,7 @@
     "fascia": "0-0,2",
     "settimane": 118,
     "mediana_pct": 41.5,
-    "media_pct": 57.0,
+    "media_pct": 57.1,
     "positivi_pct": 81.0
    },
    {
@@ -340,9 +340,9 @@
  },
  "ultimo": {
   "settimana": "2026-12-27",
-  "prezzo": 49186.63,
+  "prezzo": 49875.53,
   "A": 0.022,
-  "B": 0.142,
-  "C": 0.082
+  "B": 0.15,
+  "C": 0.086
  }
 }
